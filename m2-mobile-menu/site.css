@@ -1,0 +1,70 @@
+:root {
+  --blue: #115bea;
+  --ink: #122745;
+  --soft: #edf4ff;
+  --border: #dae4f1;
+  --muted: #4c627f;
+  background: #f3f6fc;
+  font: 16px/1.85 -apple-system, BlinkMacSystemFont, "Myanmar Sangam MN", "Noto Sans Myanmar", "Myanmar Text", sans-serif;
+  -webkit-text-size-adjust: 100%;
+  color: var(--ink);
+}
+* {box-sizing: border-box; min-width: 0}
+[hidden], p:empty {display: none !important}
+body {margin: auto; max-width: 546px; padding: max(12px,env(safe-area-inset-top)) 14px max(32px,env(safe-area-inset-bottom)); overflow-wrap: anywhere}
+.sprite {position: absolute}
+svg {width: 22px; height: 22px; flex: none; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round}
+.brand {display: flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 750; letter-spacing: -.4px; padding: 6px 3px 15px}
+.brand b {display: grid; place-items: center; width: 36px; height: 36px; color: #fff; background: var(--blue); font-size: 18px; line-height: 1; font-weight: 800; letter-spacing: -1px; border-radius: 11px}
+nav {display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); padding: 4px; background: #e6ecf7; border-radius: 16px; margin-bottom: 15px}
+nav a {display:flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; text-decoration: none; text-align: center; font-size: 13px; font-weight: 600; color: var(--muted); line-height: 1.6; padding: 9px 0 6px; border-radius: 13px}
+nav a[aria-current] {color:#0751d6; background:#fff; box-shadow:0 1px 3px #132e561a}
+section, noscript {background: white; padding: clamp(16px,5vw,26px); border: 1px solid #e3eaf4; border-radius: 20px; box-shadow: 0 4px 12px #13337106; margin-bottom: 12px}
+h1, h2, p {margin: 0}
+h1 {font-size: 22px; line-height: 1.75}
+h2 {font-size: 17px; margin-bottom: 10px}
+p {margin: 5px 0 15px; color: var(--muted); font-size: 15px}
+p:last-child {margin-bottom: 0}
+button, input, textarea {font: inherit; color: inherit; border: 0; border-radius: 12px; width: 100%; appearance: none}
+button, .button {border-radius: 12px; display: flex; align-items: center; justify-content: center; text-align: center; gap: 8px; font-weight: 600; text-decoration: none; padding: 12px; cursor: pointer; color: #fff; background: var(--blue); touch-action: manipulation; min-height: 50px}
+button.light {background: var(--soft); color:#074fc9}
+button:disabled {opacity: .6; cursor: default}
+button:active, .button:active {filter: brightness(.93)}
+:focus-visible {outline: 3px solid #3072f1; outline-offset: 2px}
+.quiet {font-size: 13px; margin: 12px 0; color: #526785}
+.note {display: flex; gap: 7px}
+.note svg {width: 17px; height: 17px; margin-top: 3px; color: #247760}
+.divider {margin: 13px 0; display: flex; align-items: center; gap: 10px; font-size: 13px; color: #586f8d}
+.divider::before, .divider::after {content: ""; flex: 1; height: 1px; background: #e0e8f3}
+label {display: block; font-weight: 600; font-size: 14px; margin: 0 0 7px}
+input, textarea {border: 1px solid #c9d5e7; background: #fcfdff; padding: 11px 12px; line-height: 1.75}
+input::placeholder {font-size: 14px; color: #607693; opacity:1}
+.inline {display: flex; gap: 8px}
+.inline button {width: auto; flex: none; padding: 9px 13px}
+[role="status"] {color:#10664e; background: #e8f7f2; margin: 12px 0; font-size: 14px; padding: 9px 12px; border-radius: 10px; white-space: pre-line}
+[role="status"].error {color: #93470e; background: #fff3dd}
+textarea {resize: vertical; margin-bottom: 9px; display: block; overflow-wrap: anywhere; font-size: 16px; background: #f6f8fc}
+.steps {font-size: 14px; margin-top: 13px; color: #41597c}
+.steps strong {color: var(--ink)}
+.map-frame {position: relative; border-radius: 13px; overflow: hidden; background: #e8eef4; border: 1px solid var(--border)}
+#map {height: min(51vh,320px); min-height: 235px; overflow: hidden; position: relative; touch-action: none; user-select: none; cursor: crosshair}
+#map:focus-visible {outline-offset: -3px}
+#tiles {position: absolute; inset: 0; pointer-events: none}
+#tiles img {position: absolute; width: 256px; height: 256px}
+#marker {position: absolute; pointer-events: none; transform:translate(-50%, -100%); line-height: 0; filter:drop-shadow(0 1px 2px #12274544)}
+#marker svg {width: 36px; height: 36px; stroke: #fff; fill: var(--blue)}
+.tools {position: absolute; top: 9px; right: 9px; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px #12274544}
+.tools button {min-height: 42px; width: 43px; font-size: 22px; background: white; color:var(--ink); border-radius: 0; padding: 0}
+.tools button + button {border-top: 1px solid #dde7f4}
+.credit {position:absolute; bottom: 0; right:0; background:#fff; color:#184991; padding: 1px 5px; font-size:12px}
+@media(max-width:360px) {
+  body {padding-inline: 9px}
+  nav a {font-size:12px}
+  section {padding: 14px}
+  h1 {font-size: 20px}
+}
+#shop-address {white-space: pre-line}
+#share {margin-top: 9px}
+
+textarea {max-height: 15rem}
+#send {scroll-margin-block: 14px}

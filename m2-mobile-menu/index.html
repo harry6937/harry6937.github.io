@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f3f6fc">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://tile.openstreetmap.org; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>M2 Mobile</title>
+  <link rel="stylesheet" href="./site.css">
+  <script defer src="./config.js"></script>
+  <script defer src="./site.js"></script>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" class="sprite">
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+  <symbol id="store" viewBox="0 0 24 24"><path d="M3 9l2-6h14l2 6M4 12v9h16v-9M9 21v-6h6v6M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M9 9l1-6m5 6-1-6"/></symbol>
+  <symbol id="truck" viewBox="0 0 24 24"><path d="M4 17H2V5h12v12H8m6-9h4l4 5v4h-2m-4 0h-2m1-4h6"/><circle cx="6" cy="17" r="2.2"/><circle cx="18" cy="17" r="2.2"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5M3 7l9 5v10m-5-17.2L16 10v4"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2l8 4v5c0 6-5 10-8 11-3-1-8-5-8-11V6Zm-4 10 3 3 5-6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+</svg>
+<header>
+  <div class="brand"><b>M2</b> M2 Mobile</div>
+  <nav aria-label="ဝန်ဆောင်မှုများ">
+    <a href="#location"><svg aria-hidden="true"><use href="#pin"/></svg>ပို့ရန်နေရာ</a>
+    <a href="#shop"><svg aria-hidden="true"><use href="#store"/></svg>ဆိုင်လိပ်စာ</a>
+    <a href="#fee"><svg aria-hidden="true"><use href="#truck"/></svg>ပို့ခ</a>
+    <a href="#order"><svg aria-hidden="true"><use href="#box"/></svg>အော်ဒါ</a>
+  </nav>
+</header>
+<main>
+  <noscript>ဤစာမျက်နှာကို ဖွင့်ရန် JavaScript လိုအပ်ပါတယ်။ Messenger မှာ ဆိုင်ကို တိုက်ရိုက် မေးမြန်းနိုင်ပါတယ်။</noscript>
+  <section id="location" hidden>
+    <h1>ပစ္စည်းပို့ရမယ့်နေရာ</h1>
+    <p>ပစ္စည်းလက်ခံမယ့် နေရာကို ရွေးပြီး Messenger မှာ ဆိုင်ကို ပို့ပေးပါ။</p>
+    <button id="locate" type="button"><svg aria-hidden="true"><use href="#target"/></svg>လက်ရှိတည်နေရာကို သုံးမယ်</button>
+    <p class="quiet note"><svg aria-hidden="true"><use href="#shield"/></svg>သင်ခွင့်ပြုမှ တစ်ကြိမ်တည်း တည်နေရာယူပါမယ်။ တည်နေရာကို ဆက်တိုက် မမျှဝေပါ။</p>
+    <p id="geo-status" role="status"></p>
+    <div class="divider">သို့မဟုတ်</div>
+    <label for="point">မြေပုံလင့်ခ် သို့မဟုတ် လတ္တီတွဒ်၊ လောင်ဂျီတွဒ်</label>
+    <div class="inline">
+      <input id="point" maxlength="2048" placeholder="Google Maps / Apple Maps" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="none">
+      <button type="button" id="use-point" class="light">ရွေးမယ်</button>
+    </div>
+    <p id="point-status" role="status"></p>
+    <p class="quiet" id="map-hint">မြေပုံဖွင့်ရင် ပြသမယ့် ဧရိယာကို OpenStreetMap က သိနိုင်ပါတယ်။</p>
+    <button type="button" class="light" id="map-show" aria-expanded="false" aria-controls="map-wrap" aria-describedby="map-hint">
+      <svg aria-hidden="true"><use href="#pin"/></svg><span>မြေပုံပေါ်မှာ ရွေးမယ်</span>
+    </button>
+    <div id="map-wrap" hidden>
+      <p class="quiet" id="map-help">မြေပုံကို ဆွဲရွှေ့ပါ။ လိုချင်တဲ့ နေရာကို နှိပ်ပြီး အမှတ်ချပါ။</p>
+      <div class="map-frame">
+        <div id="map" tabindex="0" role="application" aria-label="မြေပုံ" aria-describedby="map-help">
+          <div id="tiles" aria-hidden="true"></div>
+          <span id="marker" hidden><svg aria-hidden="true"><use href="#pin"/></svg></span>
+        </div>
+        <div class="tools">
+          <button id="zoom-in" aria-label="မြေပုံချဲ့ရန်" type="button">+</button>
+          <button id="zoom-out" aria-label="မြေပုံချုံ့ရန်" type="button">−</button>
+        </div>
+        <a class="credit" rel="noopener noreferrer" target="_blank" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+      </div>
+      <p id="map-status" role="status"></p>
+    </div>
+  </section>
+  <section id="shop" hidden>
+    <h1>ဆိုင်တည်နေရာ</h1>
+    <p id="shop-address"></p>
+    <a id="directions" class="button" target="_blank" rel="noopener noreferrer" hidden><svg aria-hidden="true"><use href="#pin"/></svg>Facebook စာမျက်နှာပါ မြေပုံကြည့်ရန်</a>
+    <p id="branch-note" class="quiet" hidden>မြေပုံပါ တည်နေရာက ဘယ်ဆိုင်လဲ မသေချာသေးပါ။ မလာခင် သွားချင်တဲ့ ဆိုင်လိပ်စာကို Messenger မှာ အတည်ပြုပေးပါ။</p>
+  </section>
+  <section id="fee" hidden>
+    <h1>ပို့ခ စုံစမ်းရန်</h1>
+    <p>ပစ္စည်းလက်ခံမယ့် မြို့ သို့မဟုတ် မြို့နယ်အမည်ကို ထည့်ပါ။</p>
+    <label for="area">မြို့ / မြို့နယ်</label>
+    <input id="area" maxlength="96" autocomplete="off" placeholder="မြို့နယ်အမည်" list="areas">
+    <datalist id="areas"></datalist>
+    <p id="fee-result" role="status"></p>
+  </section>
+  <section id="order" hidden>
+    <h1>အော်ဒါ စုံစမ်းရန်</h1>
+    <p>အော်ဒါနံပါတ်ကို ထည့်ပြီး မေးမြန်းစာကို ဆိုင်ကို ပို့ပါ။ ဆိုင်က စစ်ဆေးပြီး ပြန်ဖြေပေးပါမယ်။</p>
+    <label for="order-id">အော်ဒါနံပါတ်</label>
+    <input id="order-id" maxlength="64" placeholder="အော်ဒါနံပါတ်သာ ထည့်ပါ" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+    <p id="order-status" role="status"></p>
+    <p class="quiet note"><svg aria-hidden="true"><use href="#shield"/></svg>လျှို့ဝှက်နံပါတ်၊ ငွေပေးချေမှု အချက်အလက်နဲ့ OTP မထည့်ပါနဲ့။</p>
+  </section>
+  <section id="send" hidden>
+    <h2>ဆိုင်ကို ပို့မယ့်စာ</h2>
+    <textarea id="message" rows="3" readonly aria-label="ဆိုင်ကို ပို့မယ့်စာ"></textarea>
+    <button id="copy-text" type="button"><svg aria-hidden="true"><use href="#copy"/></svg>စာကို ကူးယူမယ်</button>
+    <div id="share" hidden>
+      <button id="share-text" type="button" class="light"><svg aria-hidden="true"><use href="#arrow"/></svg>ဖုန်းကနေ မျှဝေမယ်</button>
+      <p class="quiet">Messenger မှာ M2 Mobile ကို ရွေးပြီး ပို့ပေးပါ။</p>
+    </div>
+    <p id="copy-status" role="status"></p>
+    <p class="steps" id="steps"><strong>စာမပို့ရသေးပါ။</strong> Messenger ထဲက M2 Mobile စကားပြောခန်းကို ပြန်သွားပြီး ကူးထားတဲ့စာကို ထည့်ပို့ပါ။</p>
+  </section>
+</main>
+</body>
+</html>

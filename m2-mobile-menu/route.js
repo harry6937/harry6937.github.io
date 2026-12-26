@@ -24,6 +24,32 @@
     byId('apple').before(byId('google'));
   }
 
+  // Copy the address by default. A numeric copy is an explicit navigation fallback.
+  const copyAddress = byId('copy');
+  const row = copyAddress.parentElement;
+  const copyNumbers = copyAddress.cloneNode(true);
+  copyNumbers.id = 'copy-numbers';
+  copyNumbers.textContent = 'ဂဏန်းတွေ ကူးမယ်';
+  const copyLabel = 'လိပ်စာနဲ့ လင့်ခ်ကို ကူးယူမယ်';
+  copyAddress.setAttribute('aria-label', copyLabel);
+  copyAddress.replaceChildren(copyAddress.querySelector('svg'), copyLabel);
+  row.before(copyAddress);
+  row.append(copyNumbers);
+  const backup = document.createElement('details');
+  backup.className = 'help';
+  const summary = document.createElement('summary');
+  summary.textContent = 'မြေပုံအတွက် တည်နေရာဂဏန်းများ';
+  backup.append(summary, row);
+  document.querySelector('#recipient nav').after(backup);
+  document.querySelector('#recipient aside p').textContent =
+    'မြေပုံ မပွင့်ရင် တည်နေရာဂဏန်းများကို ဖွင့်ပြီး ကူးယူပါ။ မြေပုံအက်ပ်မှာ ထည့်ရှာပါ။';
+  const manual = document.createElement('textarea');
+  manual.readOnly = true;
+  manual.hidden = true;
+  manual.rows = 4;
+  manual.setAttribute('aria-label', copyLabel);
+  byId('copy-status').after(manual);
+
   // Only accept an exact code or the corresponding lines in an M2 message.
   // A stripped URL fragment is OK. Conflicting pins must never be guessed.
   function readMessage(text) {
@@ -48,6 +74,9 @@
 
   function clear() {
     current = null;
+    backup.open = false;
+    manual.value = '';
+    manual.hidden = true;
     for (const link of links) {
       link.removeAttribute('href');
       link.hidden = true;
@@ -136,27 +165,35 @@
     byId('code-status').textContent = '';
     input.removeAttribute('aria-invalid');
   });
-  byId('copy').addEventListener('click', async () => {
+  async function copy(numbersOnly) {
     const point = current;
     if (!point) return;
-    const coords = byId('coord');
     const status = byId('copy-status');
+    const pack = road.messageFor(point.lat, point.lng);
+    if (!pack) return;
+    const text = numbersOnly ? byId('coord').textContent :
+      [pack.addr?.my || 'ပစ္စည်းပို့ရန်နေရာ', 'M2 PIN · ' + pack.code, pack.url].join('\n');
+    manual.hidden = true;
+    manual.value = '';
+    (numbersOnly ? backup : copyAddress).after(status);
+    status.after(manual);
     try {
-      await navigator.clipboard.writeText(coords.textContent);
+      await navigator.clipboard.writeText(text);
       if (point !== current) return;
       status.classList.remove('error');
-      status.textContent = 'တည်နေရာဂဏန်းတွေကို ကူးယူပြီးပါပြီ။';
+      status.textContent = numbersOnly ? 'တည်နေရာဂဏန်းတွေကို ကူးယူပြီးပါပြီ။' : 'လိပ်စာနဲ့ လင့်ခ်ကို ကူးယူပြီးပါပြီ။';
     } catch {
       if (point !== current) return;
       status.classList.add('error');
-      status.textContent = 'အလိုအလျောက် ကူးမရပါ။ အပေါ်က ဂဏန်းတွေကို ဖိထားပြီး ကူးယူပါ။';
-      const range = document.createRange();
-      range.selectNodeContents(coords);
-      const selection = window.getSelection();
-      selection?.removeAllRanges();
-      selection?.addRange(range);
+      status.textContent = 'အောက်ကစာကို ဖိထားပြီး ကိုယ်တိုင် ကူးယူပါ။';
+      manual.value = text;
+      manual.hidden = false;
+      manual.focus();
+      manual.select();
     }
-  });
+  }
+  copyAddress.addEventListener('click', () => copy(false));
+  copyNumbers.addEventListener('click', () => copy(true));
   window.addEventListener('hashchange', fromLink);
   window.addEventListener('resize', draw);
   fromLink();

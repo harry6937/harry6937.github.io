@@ -1,0 +1,75 @@
+:root {
+  --ink: #122745;
+  --muted: #4c627f;
+  --blue: #115bea;
+  --line: #dfe7f1;
+  --pad: clamp(16px, 4.6vw, 24px);
+  color: var(--ink);
+  background: #f3f6fc;
+  font: 16px/1.85 -apple-system, BlinkMacSystemFont, "Myanmar Sangam MN", "Noto Sans Myanmar", "Myanmar Text", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+* {box-sizing: border-box; min-width: 0}
+[hidden], p:empty {display: none !important}
+body {
+  max-width: 548px;
+  margin: auto;
+  padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(30px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  overflow-wrap: anywhere;
+}
+h1, p {margin: 0}
+svg {width: 20px; height: 20px; stroke: currentColor; stroke-width: 1.8; fill: none; stroke-linecap: round; stroke-linejoin: round; flex: none}
+.sprite {position: absolute; width: 0; height: 0}
+header, .brand, #city, #fallback, .coordinate-row, aside {display: flex; align-items: center; gap: 10px}
+header {justify-content: space-between; padding: 4px 3px 16px; color: var(--muted); font-size: 14px; font-weight: 600}
+.brand {font-size: 19px; letter-spacing: -.4px; color: var(--ink); font-weight: 750}
+.brand b {display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; color: white; background: var(--blue); letter-spacing: -1px; font-size: 18px; line-height: 1}
+.card, noscript, #unavailable {display: block; background: white; border-radius: 21px; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 6px 19px #13337108}
+#preview {position: relative; background: #f2efe9}
+canvas {display: block; width: 100%; height: clamp(185px, 54vw, 265px)}
+#city, #credit {position: absolute; background: #fff; color: var(--ink)}
+#city {top: 12px; left: 12px; box-shadow: 0 1px 5px #233e6126; padding: 4px 10px; font-size: 13px; font-weight: 600; border-radius: 10px; gap: 5px}
+#city svg {color: var(--blue); width: 16px; height: 16px}
+#credit {right: 0; bottom: 0; padding: 2px 6px; color: #35506f; font-size: 11px; text-decoration: none; background: #ffffffed}
+#credit:focus-visible {outline-offset: -3px}
+#fallback {color: var(--muted); background: #ecf3fe; font-size: 14px; padding: var(--pad)}
+#fallback svg {color: var(--blue); width: 26px; height: 26px}
+.details, #recovery, noscript, #unavailable {padding: var(--pad)}
+#nearby {color: #126c59; font-weight: 600; font-size: 13px}
+h1 {font-size: clamp(19px, 5vw, 23px); line-height: 1.8; margin: 3px 0; text-wrap: balance}
+h1:focus {outline: none}
+#street {font-size: 15px; line-height: 1.55; color: var(--muted); margin-top: 3px}
+.coordinate-row {justify-content: space-between; border-top: 1px solid var(--line); margin: 14px 0 9px; padding-top: 5px}
+#coord {font-size: 15px; font-variant-numeric: tabular-nums; -webkit-user-select: all; user-select: all}
+button, textarea {font: inherit; color: inherit; border: 0; appearance: none}
+button, nav a {display: flex; gap: 8px; align-items: center; justify-content: center; font-size: 15px; text-align: center; text-decoration: none; color: #0b52cb; border-radius: 13px; font-weight: 600; padding: 11px 8px; min-height: 50px; background: transparent; cursor: pointer; touch-action: manipulation}
+button:active, nav a:active {filter: brightness(.87)}
+:focus-visible {outline: 3px solid #3072f1; outline-offset: 2px}
+#copy {white-space: nowrap; flex: none; gap: 5px; min-height: 44px; padding: 6px 0; font-size: 14px}
+#copy svg {width: 17px; height: 17px}
+nav {display: flex; flex-direction: column; gap: 9px}
+.primary {background: var(--blue); color: white}
+.secondary {background: #edf4ff}
+.alternate {font-size: 14px; min-height: 44px; padding: 6px; margin-bottom: -6px}
+.alternate svg {width: 16px; height: 16px; order: 1}
+aside, .help {font-size: 13px; color: var(--muted)}
+aside {align-items: flex-start; gap: 8px; padding: 15px 6px 0}
+aside svg {margin-top: 3px; width: 17px; height: 17px}
+aside p + p {margin-top: 6px}
+.emblem {display: grid; place-items: center; width: 48px; height: 48px; background: #edf4ff; color: var(--blue); border-radius: 15px; margin-bottom: 14px}
+.emblem svg {width: 27px; height: 27px}
+#recovery h1 + p {margin: 8px 0 18px; font-size: 15px; color: var(--muted)}
+label {display: block; font-size: 14px; font-weight: 600}
+textarea {display: block; width: 100%; margin: 6px 0 14px; padding: 10px 12px; font-size: 16px; line-height: 1.75; border-radius: 12px; border: 1px solid #bdcce1; resize: vertical; background: #fcfdff}
+textarea::placeholder {color: #607693; opacity: 1}
+#recover {width: 100%}
+.help {margin-top: 12px}
+#code-status, #copy-status {background: #e7f7f2; color: #10664e; font-size: 14px; margin: 0 0 12px; padding: 9px 12px; border-radius: 10px}
+#code-status, #copy-status.error {background: #fff3dd; color: #884110}
+@media (max-width: 360px) {
+  body {padding-inline: 9px}
+  .coordinate-row {gap: 4px; flex-wrap: wrap}
+  #coord {font-size: 13px}
+  #copy {font-size: 13px}
+  nav a {font-size: 14px}
+}

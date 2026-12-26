@@ -68,3 +68,10 @@ textarea {resize: vertical; margin-bottom: 9px; display: block; overflow-wrap: a
 
 textarea {max-height: 15rem}
 #send {scroll-margin-block: 14px}
+
+#pin-summary{background:#edf5ff;border-radius:13px;padding:13px 15px;margin-bottom:12px;overflow-wrap:anywhere}
+#pin-summary strong{line-height:1.85;color:#163d70;display:block;font-size:17px}
+#road-en{line-height:1.5;font-size:14px;color:#324c69}
+#pin-summary a{font-size:11px;color:#445f79;text-decoration:none}
+.address-note{font-size:13px;color:#4c617b;margin:8px 0 13px;line-height:1.8}
+#extra{width:100%}

@@ -8,9 +8,10 @@
   <meta name="theme-color" content="#f3f6fc">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://tile.openstreetmap.org; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <title>M2 Mobile</title>
-  <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./site.css?v=103">
   <script defer src="./config.js"></script>
-  <script defer src="./site.js"></script>
+  <script defer src="./roads.js?v=103"></script>
+  <script defer src="./site.js?v=103"></script>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" class="sprite">
@@ -91,6 +92,17 @@
   </section>
   <section id="send" hidden>
     <h2>ဆိုင်ကို ပို့မယ့်စာ</h2>
+    <div id="share-address" hidden>
+      <div id="pin-summary">
+        <strong id="road-name"></strong>
+        <div lang="en" id="road-en"></div>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+      </div>
+      <label for="extra">မြို့၊ လမ်း၊ အိမ်အမှတ် သို့မဟုတ် အနီးဆုံး အမှတ်အသား (ဖြည့်လိုလျှင်)</label>
+      <input id="extra" autocomplete="off" maxlength="135" placeholder="ဥပမာ — အပြာရောင်တံခါးနဲ့ အိမ်">
+      <p id="detail-error" role="status"></p>
+      <p class="address-note">လိပ်စာနဲ့ မြေပုံအမှတ်ကို စစ်ပေးပါ။ လင့်ခ်နဲ့ M2 PIN ရရှိသူတိုင်း ပို့ရမယ့်နေရာကို ကြည့်နိုင်ပါတယ်။</p>
+    </div>
     <textarea id="message" rows="3" readonly aria-label="ဆိုင်ကို ပို့မယ့်စာ"></textarea>
     <button id="copy-text" type="button"><svg aria-hidden="true"><use href="#copy"/></svg>စာကို ကူးယူမယ်</button>
     <div id="share" hidden>

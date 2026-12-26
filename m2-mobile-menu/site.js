@@ -75,14 +75,17 @@ function setupMenu(config) {
     $(id).classList.toggle('error', error);
     $(id).textContent = message;
   }
-  function draft(text='') {
+  function draft(text='',pin=false) {
+    $('share-address').hidden=!pin;
+    if(!pin){$('extra').value='';status('detail-error');}
+    $('message').hidden=$('copy-text').hidden=!text;
     ++draftRevision;
     $('message').value = text;
-    $('send').hidden = !text;
+    $('send').hidden = !text && !pin;
     $('message').style.height = 'auto';
     if (text) $('message').style.height = ($('message').scrollHeight+2)+'px';
-    $('share').hidden = typeof navigator.share !== 'function';
-    $('steps').hidden = false;
+    $('share').hidden = !text || typeof navigator.share !== 'function';
+    $('steps').hidden = !text;
     status('copy-status');
   }
   function showTab() {
@@ -118,6 +121,21 @@ function setupMenu(config) {
     $('map-show').setAttribute('aria-expanded','false');
     $('map-show').querySelector('span').textContent = 'မြေပုံပေါ်မှာ ရွေးမယ်';
   }
+  function refreshDelivery(){
+    if(active!=='location'||!selected?.point)return;
+    const {lat,lng}=selected.point;
+    const m=window.M2Road?.messageFor(lat,lng,$('extra').value);
+    $('road-name').textContent=m?.addr?.my||'မြို့နဲ့ လမ်းအမည်ကို ကိုယ်တိုင် ဖြည့်နိုင်ပါတယ်။';
+    $('road-en').textContent=m?.addr?.en||'';
+    if(!m){
+      draft('',true);
+      status('detail-error',window.M2Road?'လင့်ခ်မပါဘဲ လိပ်စာကိုသာ ထည့်ပေးပါ။':'စာမျက်နှာကို ပြန်ဖွင့်ပေးပါ။',true);
+      return;
+    }
+    status('detail-error');
+    draft(m.text,true);
+  }
+  $('extra').oninput=refreshDelivery;
   function choose(value,source='',accuracy) {
     stopGps();
     selected = locationValue(value);
@@ -131,7 +149,9 @@ function setupMenu(config) {
     if (Number.isFinite(accuracy) && accuracy > 0)
       info = 'တည်နေရာက ' + Math.ceil(accuracy).toLocaleString('my') + ' မီတာခန့် ကွာနိုင်ပါတယ်။ မြေပုံမှာ စစ်ဆေးနိုင်ပါတယ်။';
     status('point-status',info);
-    draft('ပို့ရန်နေရာ - ' + selected.url + '\nဒီနေရာကို ပစ္စည်း ပို့ပေးပါ။');
+    $('extra').value='';
+    if(selected.point)refreshDelivery();
+    else draft('ပို့ရန်နေရာ - ' + selected.url + '\nဒီနေရာကို ပစ္စည်း ပို့ပေးပါ။');
     if (source !== 'map') $('send').scrollIntoView({block:'nearest'});
   }
   $('point').oninput = () => {

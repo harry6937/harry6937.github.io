@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f6fc">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="format-detection" content="telephone=no">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Mandalay · 83rd Street, 40th&amp;41th Street</title>
+  <meta name="description" content="မန္တလေးမြို့၊ ၈၃ လမ်း၊ ၄၀ လမ်းနဲ့ ၄၁ လမ်းကြား။ မြေပုံမှာ နေရာအတိအကျကို ကြည့်ပြီး လမ်းညွှန်ရယူပါ။">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mandalay · 83rd Street, 40th&amp;41th Street">
+  <meta property="og:description" content="မန္တလေးမြို့၊ ၈၃ လမ်း၊ ၄၀ လမ်းနဲ့ ၄၁ လမ်းကြား။ မြေပုံမှာ နေရာအတိအကျကို ကြည့်ပြီး လမ်းညွှန်ရယူပါ။">
+  <meta property="og:url" content="https://harry6937.github.io/m2-mobile-menu/go/mdy-83-40-41/">
+  <meta property="og:site_name" content="M2 Mobile">
+  <meta property="og:image" content="https://harry6937.github.io/m2-mobile-menu/map-card.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="M2 Mobile · ပစ္စည်းပို့ရန်နေရာ">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../../route.css">
+  <script defer src="../../roads.js"></script>
+  <script defer src="../../route.js"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" width="0" height="0">
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="direction" viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8Z"/></symbol>
+  <symbol id="duplicate" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+</svg>
+<header>
+  <div class="brand"><b aria-hidden="true">M2</b>M2 Mobile</div>
+  <span>ပစ္စည်းပို့ရန်</span>
+</header>
+<main>
+  <noscript>တည်နေရာကို ကြည့်ဖို့ ဒီလင့်ခ်ကို JavaScript သုံးနိုင်တဲ့ ဘရောက်ဇာမှာ ဖွင့်ပါ။</noscript>
+  <p id="unavailable" role="alert" hidden>တည်နေရာကို အခု မဖွင့်နိုင်သေးပါ။ စာမျက်နှာကို ပြန်ဖွင့်ကြည့်ပါ။ မရသေးရင် ပေးပို့သူကို ဆက်သွယ်ပါ။</p>
+  <section id="recipient" aria-labelledby="address" hidden>
+    <div class="card">
+      <div id="preview">
+        <canvas id="map" role="img" aria-label="ပေးပို့ထားတဲ့ တည်နေရာကို ပြထားတဲ့ မြေပုံ"></canvas>
+        <span id="city"><svg aria-hidden="true"><use href="#pin"/></svg>မန္တလေးမြို့</span>
+        <a id="credit" href="https://www.openstreetmap.org/copyright" rel="noopener noreferrer" target="_blank">© OpenStreetMap ပံ့ပိုးသူများ</a>
+      </div>
+      <div id="fallback" hidden>
+        <svg aria-hidden="true"><use href="#pin"/></svg>
+        <p>ဒီနေရာကို မြေပုံပေါ်မှာ မပြနိုင်သေးပါ။ မူလတည်နေရာအတိုင်း လမ်းညွှန်ကြည့်နိုင်ပါတယ်။</p>
+      </div>
+      <div class="details">
+        <p id="nearby">အနီးရှိလမ်း</p>
+        <h1 id="address" tabindex="-1"></h1>
+        <p id="street">83rd Street, 40th&amp;41th Street</p>
+        <div class="coordinate-row">
+          <span id="coord" dir="ltr"></span>
+          <button id="copy" type="button" aria-label="တည်နေရာဂဏန်းများ ကူးယူရန်">
+            <svg aria-hidden="true"><use href="#duplicate"/></svg>ကူးယူမယ်
+          </button>
+        </div>
+        <p id="copy-status" role="status"></p>
+        <nav aria-label="လမ်းညွှန်ကြည့်ရန်">
+          <a id="google-app" class="primary" hidden>
+            <svg aria-hidden="true"><use href="#direction"/></svg>Google Maps အက်ပ်နဲ့ ဖွင့်မယ်
+          </a>
+          <a id="apple" class="secondary" rel="noopener noreferrer" hidden>
+            <svg aria-hidden="true"><use href="#direction"/></svg>Apple Maps နဲ့ ဖွင့်မယ်
+          </a>
+          <a id="google" class="primary" rel="noopener noreferrer">
+            <svg aria-hidden="true"><use href="#direction"/></svg><span>Google Maps နဲ့ လမ်းညွှန်ကြည့်မယ်</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+    <aside>
+      <svg aria-hidden="true"><use href="#info"/></svg>
+      <div>
+        <p>မြေပုံ မပွင့်ရင် အပေါ်က ဂဏန်းတွေကို ကူးယူပြီး မြေပုံအက်ပ်ရဲ့ ရှာဖွေရေးအကွက်မှာ ထည့်ပါ။</p>
+        <p id="confirm">လမ်းအမည်က အနီးစပ်ဆုံးပါ။ အိမ်နံပါတ်နဲ့ ဝင်ပေါက်ကို လက်ခံသူနဲ့ အတည်ပြုပါ။</p>
+      </div>
+    </aside>
+  </section>
+  <section id="recovery" class="card" aria-labelledby="recovery-title" hidden>
+    <div class="emblem"><svg aria-hidden="true"><use href="#pin"/></svg></div>
+    <h1 id="recovery-title">တည်နေရာကုဒ် ထည့်ပါ</h1>
+    <p>ပို့ရမယ့်နေရာ အတိအကျကို ကြည့်ဖို့ Messenger မှာ လင့်ခ်နဲ့အတူ ပို့ထားတဲ့ <b>M2 PIN</b> ကုဒ်ကို ကူးထည့်ပါ။ စာတစ်စောင်လုံးလည်း ကူးထည့်နိုင်ပါတယ်။</p>
+    <form id="code-form" autocomplete="off">
+      <label for="code">တည်နေရာကုဒ် (၁၀ လုံး)</label>
+      <textarea id="code" rows="2" dir="ltr" maxlength="8192" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="none" aria-describedby="code-status" placeholder="M2 PIN · …"></textarea>
+      <p id="code-status" role="alert"></p>
+      <button id="recover" type="submit" class="primary"><svg aria-hidden="true"><use href="#pin"/></svg>တည်နေရာကြည့်မယ်</button>
+    </form>
+    <p class="help">ကုဒ် မရထားရင် ပေးပို့သူကို ပြန်တောင်းပါ။</p>
+  </section>
+</main>
+</body>
+</html>
